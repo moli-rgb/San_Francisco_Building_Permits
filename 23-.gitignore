@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+data/raw/
+data/processed/
+reports/test_predictions.parquet
+.pytest_cache/
