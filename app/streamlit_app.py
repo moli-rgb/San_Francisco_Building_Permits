@@ -91,7 +91,7 @@ def render_drivers(model: PermitDelayModel, record: dict) -> None:
     table = explanation.assign(
         contribution=explanation["contribution_log_days"].round(1)
     )[["feature", "value", "contribution", "effect"]]
-    st.dataframe(table, hide_index=True, use_container_width=True)
+    st.dataframe(table, hide_index=True, width="stretch")
     st.caption(
         "SHAP values from the median model, in days. Positive numbers push the "
         "predicted wait up, negative numbers pull it down."
@@ -215,7 +215,7 @@ def data_tab() -> None:
         path = FIGURES_DIR / filename
         if path.exists():
             st.subheader(caption)
-            st.image(str(path), use_container_width=True)
+            st.image(str(path), width="stretch")
 
 
 def model_tab() -> None:
@@ -237,7 +237,7 @@ def model_tab() -> None:
             f"{metrics['test_period'][1]}."
         )
         st.subheader("By permit type")
-        st.dataframe(pd.DataFrame(metrics["by_permit_type"]), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(metrics["by_permit_type"]), hide_index=True, width="stretch")
 
     st.subheader("What this model does not do")
     st.markdown(
